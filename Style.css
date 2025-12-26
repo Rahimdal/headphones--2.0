@@ -1,0 +1,555 @@
+
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .hero-stack {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+    }
+
+    
+    /* 🔵 Blue glowing laser effect (static) */
+    .glow-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 80vh;
+      background: radial-gradient(circle at center, rgba(0,123,255,0.8) 0%, rgba(0,0,0,0) 70%);
+      filter: blur(60px);
+      z-index: 0;
+      pointer-events: none;
+
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transform: translateY(100px) scale(0.95);
+      opacity: 0;
+      padding: 0 20px;
+    }
+
+    .hero-img {
+      max-width: 400px;
+      width: 70%;
+      height: auto;
+      display: block;
+      margin: 0 auto 30px;
+     
+      will-change: transform;
+      position: relative;
+      z-index: 2;
+    }
+
+    .headline {
+      font-size: clamp(36px, 7vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+    
+      color: #fff;
+      
+    }
+
+    .description {
+      font-size: 0.8rem;
+      max-width: 600px;
+    
+      color: #ccc;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 8px;
+      background: #fff;
+      color: #000;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: #eee;
+    }
+
+    .after-spacer {
+      height: 120vh;
+      background: transparent;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+      font-size: 20px;
+    }
+  
+  
+   /* Basic styling for the text container */
+    .text-container {
+  position: relative;
+  font-size: clamp(2rem, 10vw, 8rem);
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.1;
+  z-index: 1;
+  padding: 100px 0;
+  background: transparent;
+}
+
+    /* Span characters are initially hidden */
+    .text-reveal span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(50px);
+  color: #fff;
+ 
+}
+
+
+
+
+
+
+
+
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto; /* centers the container */
+}
+    
+
+
+    header{
+        margin-bottom:24px;
+        text-align:center;
+        color:#fff
+    }
+    header h1{
+        margin:0;
+        font-size:2.4rem;
+        font-weight:700;
+        font-family:'Poppins', sans-serif;
+    }
+
+    header p{
+        margin:6px 0 0;
+        color:#d1d5db;
+        font-size:1.1rem;
+        font-family:'Roboto', sans-serif;
+    }
+
+    .cards{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+        gap:24px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:20px;padding:20px;min-height:520px;
+      display:flex;flex-direction:column;
+      transition:transform .25s ease, box-shadow .25s ease;
+      font-family:'Poppins', sans-serif;
+      opacity:0; /* hidden before animation */
+      transform:translateY(40px);
+    }
+    .card:hover{transform:translateY(-10px);
+        box-shadow:0 12px 30px rgba(0,0,0,0.4)
+    }
+
+    .card-media{
+      border-radius:14px;
+      overflow:hidden;
+      margin-bottom:16px;
+      height:340px;
+    }
+    .card-media img{width:100%;
+        height:100%;
+        object-fit:cover;
+        transition:transform .3s ease;
+    }
+    .card:hover .card-media img{transform:scale(1.08)}
+
+    .title{font-family:'Poppins', sans-serif;font-weight:700;font-size:1.35rem;margin-bottom:8px;color:#000}
+    .desc{font-family:'Roboto', sans-serif;color:#374151;font-size:1rem;line-height:1.6;margin-bottom:14px}
+
+    .card-footer{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin-top:auto
+    }
+    .price{
+        font-weight:700;
+        font-size:1.1rem;
+        color:#000;
+        font-family:'Poppins', sans-serif;
+    }
+
+    .btn-card{
+      background:#000;
+      color:#fff;
+      border:none;padding:10px 16px;border-radius:12px;font-weight:600;
+      cursor:pointer;transition:all .2s ease;
+      font-family:'Poppins', sans-serif;
+    }
+    .btn-card:hover{
+      background:#fff;
+      color:#000;
+      transform:scale(1.05);
+      border:1px solid #000;
+    }
+
+
+
+
+/* ---------- NAVBAR (transparent) ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 28px;
+  z-index: 2200;
+  background: transparent;
+  font-family: 'Poppins', sans-serif; /* ✅ modern font */
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.7rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+
+.menu-toggle {
+  display: none;              /* shown only on mobile */
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.8rem;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* Desktop links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  transform: none; /* no forced transform */
+  will-change: transform;
+}
+
+.nav-links li { 
+  opacity: 0; /* initial - animated in by GSAP */
+}
+
+.nav-links a {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 8px;
+  display: inline-block;
+  transition: color .25s ease;
+}
+
+.nav-links a:hover {
+  color: #00bfff;
+}
+
+
+
+   .fullscreen-img {
+    margin-top: 10%;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      transform: scale(1.3) rotate(5deg);
+      opacity: 0;
+      filter: blur(20px);
+      display: block;
+    }
+
+    .overlay-content {
+      text-align: center;
+    
+     
+      margin: 0 auto;
+      opacity: 0;
+    }
+
+    .overlay-content h1 {
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .overlay-content p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      color: #ddd;
+    }
+
+    .overlay-content button {
+      padding: 0.9rem 2.5rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: #fff;
+      color: #000;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .overlay-content button:hover {
+      transform: scale(1.07);
+      background: #f1f1f1;
+    }
+
+
+
+
+
+
+
+      footer {
+      background-color: #000;
+      padding: 40px 20px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-logo h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .footer-logo p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .footer-links h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin: 8px 0;
+    }
+
+    .footer-links ul li a {
+      color: #bbb;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links ul li a:hover {
+      color: #fff;
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .socials a {
+      color: white;
+      font-size: 20px;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .socials a:hover {
+      color: #1db954; /* Spotify green style */
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+      border-top: 1px solid #333;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+
+
+
+
+ .showcase-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .showcase-video {
+      position: absolute;
+      top: 20%;
+      left: 25%;
+      width: 50%;
+      height: 50%;
+      object-fit: cover;
+      transform: scale(0.5); /* Start small */
+    }
+
+    .showcase-content {
+      position: absolute;
+      bottom: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #fff; /* White text */
+    }
+
+    .showcase-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .showcase-content p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .showcase-content button {
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      background: #fff; /* White button */
+      color: #000;      /* Black text */
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .showcase-content button:hover {
+      background: #f1f1f1;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  /* repurpose the same .nav-links as a fixed slide panel on mobile */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 78%;
+    max-width: 360px;
+    padding-top: 120px; /* space under navbar */
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 28px;
+    background: rgba(0,0,0,0.96); /* panel background (keep so links readable) */
+    transform: translateX(100%);   /* start off-canvas to the right */
+    transition: transform .45s cubic-bezier(.22,.9,.35,1);
+    box-shadow: -10px 0 40px rgba(0,0,0,0.5);
+    z-index: 2199;
+  }
+
+  .nav-links.open {
+    transform: translateX(0%);
+  }
+
+  .nav-links li {
+    font-size: 1.4rem;
+    margin: 6px 0;
+    opacity: 0; /* GSAP will animate these in */
+  }
+
+  /* center the anchor text visually */
+  .nav-links a {
+    font-size: 1.1rem;
+    text-align: center;
+    width: 100%;
+  }
+}

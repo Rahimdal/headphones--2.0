@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <title>4 Stage Hero Scroll Animation</title>
+ 
+</head>
+
+<body>
+
+
+
+<!-- NAVBAR (place before .hero-stack) -->
+<nav class="navbar" role="navigation" aria-label="Main Navigation">
+  <div class="nav-container">
+    <div class="logo">Headphone</div>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span class="menu-icon">&#9776;</span>
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#cards">Products</a></li>
+      <li><a href="#video-section">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+  
+
+  <!-- Hero (Pinned Stack) -->
+  <section class="hero-stack">
+     
+    
+    <!-- 🔵 Blue glow (static) -->
+    <div class="glow-bg"></div>
+
+    <div class="hero-stage">
+      
+      <!-- Stage 1 -->
+      <div class="stage first-stage">
+        <img src="Home/Hero-img/headphone-img.png" alt="Headphone 1" class="hero-img">
+        <h2 class="headline">Experience Pure Sound</h2>
+        <p class="description">Discover crystal-clear sound and immersive audio quality for your everyday listening.</p>
+        <button class="btn">Buy Now</button>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="stage second-stage">
+        <img src="Home/Hero-img/headphone-img-2.png" alt="Headphone 2" class="hero-img">
+        <h2 class="headline">Next Level Audio</h2>
+        <p class="description">Upgrade to premium performance with cutting-edge sound technology.</p>
+        <button class="btn">Buy Now</button>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="stage third-stage">
+        <img src="Home/Hero-img/headphone-img-3.png" alt="Headphone 3" class="hero-img">
+        <h2 class="headline">Feel The Beats</h2>
+        <p class="description">Experience every beat and rhythm like never before with deep bass and clarity.</p>
+        <button class="btn">Buy Now</button>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="stage fourth-stage">
+        <img src="Home/Hero-img/headphone-img-4.png" alt="Headphone 4" class="hero-img">
+        <h2 class="headline">Green Vibes</h2>
+        <p class="description">Sustainable design meets powerful sound – good for you and the planet.</p>
+        <button class="btn">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+
+<section>
+  <!-- Spacer for scroll -->
+  <!-- The main text that will be animated -->
+<div class="text-container">
+    <div class="text-reveal">
+       UNLEASH THE POWER. DOMINATE THE GAME. MASTER THE SOUND.
+    </div>
+  
+</div>
+</section>
+
+
+
+
+
+
+
+<div class="wrap">
+    <header>
+      <h1>Discover Premium Headphones</h1>
+      <p>Experience immersive sound with style and comfort</p>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <div class="card-media">
+          <img src="ChatGPT Image Aug 29, 2025, 09_54_40 AM.png" alt="Wireless Comfort Headphones">
+        </div>
+        <div class="title">Wireless Comfort</div>
+        <div class="desc">30-hour battery life, soft earcups, and crystal-clear calls for all-day comfort.</div>
+        <div class="card-footer">
+          <div class="price">₹4,299</div>
+          <button class="btn-card" data-name="Wireless Comfort" data-price="4299">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="CARD.png" alt="Studio Bass Headphones">
+        </div>
+        <div class="title">Studio Bass</div>
+        <div class="desc">Powerful deep bass and premium build quality, perfect for music enthusiasts.</div>
+        <div class="card-footer">
+          <div class="price">₹5,499</div>
+          <button class="btn-card" data-name="Studio Bass" data-price="5499">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-media">
+          <img src="ChatGPT Image Aug 29, 2025, 10_32_35 AM.png" alt="Noise Canceling Pro Headphones">
+        </div>
+        <div class="title">Noise-Canceling Pro</div>
+        <div class="desc">Block out the world with advanced noise cancellation and adaptive EQ.</div>
+        <div class="card-footer">
+          <div class="price">₹8,199</div>
+          <button class="btn-card" data-name="Noise-Canceling Pro" data-price="8199">Buy Now</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+
+
+
+  
+
+  <div class="overlay-content">
+    <img class="fullscreen-img" src="ChatGPT Image Aug 29, 2025, 04_44_36 PM.png" alt="Full Screen" />
+    <h1>Futuristic Over-Ear Headphones</h1>
+   
+    <button>Shop Now</button>
+  </div>
+
+
+
+
+  <div class="showcase-section">
+    <!-- Your video -->
+    <video class="showcase-video" autoplay muted loop playsinline>
+      <source src="YouCut_20250828_123052323.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Text + Button -->
+    <div class="showcase-content">
+      <h1>Experience the Future</h1>
+      <p>Immersive visuals and sound that grow with your imagination.</p>
+      <button>Get Started</button>
+    </div>
+  </div>
+
+   
+
+
+   <footer>
+    <div class="footer-container">
+      <!-- Logo / About -->
+      <div class="footer-logo">
+        <h2>Headphones</h2>
+        <p>Premium sound experience with modern wireless headphones.</p>
+        <div class="socials">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Products</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Support -->
+      <div class="footer-links">
+        <h3>Customer Support</h3>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Warranty</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="footer-bottom">
+      © 2025 Headphones. All Rights Reserved.
+    </div>
+  </footer>
+
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="script.js"></script>
+  
+  
+</body>
+</html>

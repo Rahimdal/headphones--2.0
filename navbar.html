@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero Video Scroll</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      overflow-x: hidden;
+      height: 300vh; /* scroll space */
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+    }
+
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-video {
+      position: absolute;
+      top: 20%;
+      left: 25%;
+      width: 50%;
+      height: 50%;
+      object-fit: cover;
+      transform: scale(0.5); /* Start small */
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      color: #fff; /* White text */
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+    }
+
+    .hero-content button {
+      padding: 0.8rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      background: #fff; /* White button */
+      color: #000;      /* Black text */
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hero-content button:hover {
+      background: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-section">
+    <!-- Your video -->
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="YouCut_20250828_123052323.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Text + Button -->
+    <div class="hero-content">
+      <h1>Experience the Future</h1>
+      <p>Immersive visuals and sound that grow with your imagination.</p>
+      <button>Get Started</button>
+    </div>
+  </div>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Video scaling only
+    gsap.to(".hero-video", {
+      scale: 1,
+      top: "0%",
+      left: "0%",
+      width: "100%",
+      height: "100%",
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".hero-section",
+        start: "top top",
+        end: "bottom top",
+        scrub: true,
+        pin: true
+      }
+    });
+  </script>
+</body>
+</html>

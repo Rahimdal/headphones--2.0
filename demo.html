@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scroll to Play Video</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+    }
+   
+    .video-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .video-section video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+ 
+  </style>
+</head>
+<body>
+  
+
+  <section class="video-section" id="video-section">
+    <video id="scrollVideo" preload="auto" muted playsinline>
+      <source src="Home/YouCut_20250828_125831855.mp4" type="video/mp4" />
+    </video>
+
+  </section>
+
+ 
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const video = document.getElementById("scrollVideo");
+
+    video.addEventListener("loadedmetadata", () => {
+      const duration = video.duration;
+
+      // Safari/iOS unlock
+      video.play().then(() => video.pause()).catch(()=>{});
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      let obj = {time: 0};
+
+      gsap.to(obj, {
+        time: duration,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#video-section",
+          start: "top top",
+          end: "+=1000%",   // amount of scroll = video length
+          scrub: true,
+          pin: true
+        },
+        onUpdate: () => {
+          video.currentTime = obj.time;
+        }
+      });
+    });
+  </script>
+</body>
+</html>

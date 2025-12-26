@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Headphone Product Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#7c3aed;
+      --muted:#4b5563;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      background:#000;
+      color:#000;
+      font-family:'Poppins', sans-serif;
+    }
+
+    section.demo {
+      padding:60px 32px;
+      background:#000;
+    }
+
+    .wrap{width:100%;max-width:1200px;margin:0 auto;}
+
+    header{margin-bottom:40px;text-align:center;color:#fff;opacity:0;transform:translateY(-40px);}
+    header h1{margin:0;font-size:2.4rem;font-weight:700;}
+    header p{margin:6px 0 0;color:#d1d5db;font-size:1.1rem;font-family:'Roboto', sans-serif;}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+
+    .card{
+      background:#fff;
+      border-radius:20px;padding:20px;min-height:520px;
+      display:flex;flex-direction:column;
+      transition:transform .25s ease, box-shadow .25s ease;
+      font-family:'Poppins', sans-serif;
+      opacity:0;transform:translateY(40px);
+    }
+    .card:hover{transform:translateY(-10px);box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+
+    .card-media{border-radius:14px;overflow:hidden;margin-bottom:16px;height:340px;}
+    .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .3s ease;}
+    .card:hover .card-media img{transform:scale(1.08)}
+
+    .title{font-weight:700;font-size:1.35rem;margin-bottom:8px;color:#000}
+    .desc{font-family:'Roboto', sans-serif;color:#374151;font-size:1rem;line-height:1.6;margin-bottom:14px}
+
+    .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+    .price{font-weight:700;font-size:1.1rem;color:#000;}
+
+    .btn{
+      background:#000;
+      color:#fff;
+      border:none;padding:10px 16px;border-radius:12px;font-weight:600;
+      cursor:pointer;transition:all .2s ease;
+      font-family:'Poppins', sans-serif;
+    }
+    .btn:hover{
+      background:#fff;
+      color:#000;
+      transform:scale(1.05);
+      border:1px solid #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Section -->
+  <section class="demo">
+    <div class="wrap">
+      <header>
+        <h1>Discover Premium Headphones</h1>
+        <p>Experience immersive sound with style and comfort</p>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/600x400?text=Wireless+Comfort" alt="Wireless Comfort Headphones">
+          </div>
+          <div class="title">Wireless Comfort</div>
+          <div class="desc">30-hour battery life, soft earcups, and crystal-clear calls for all-day comfort.</div>
+          <div class="card-footer">
+            <div class="price">₹4,299</div>
+            <button class="btn" data-name="Wireless Comfort" data-price="4299">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/600x400?text=Studio+Bass" alt="Studio Bass Headphones">
+          </div>
+          <div class="title">Studio Bass</div>
+          <div class="desc">Powerful deep bass and premium build quality, perfect for music enthusiasts.</div>
+          <div class="card-footer">
+            <div class="price">₹5,499</div>
+            <button class="btn" data-name="Studio Bass" data-price="5499">Buy Now</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-media">
+            <img src="https://via.placeholder.com/600x400?text=Noise+Canceling+Pro" alt="Noise Canceling Pro Headphones">
+          </div>
+          <div class="title">Noise-Canceling Pro</div>
+          <div class="desc">Block out the world with advanced noise cancellation and adaptive EQ.</div>
+          <div class="card-footer">
+            <div class="price">₹8,199</div>
+            <button class="btn" data-name="Noise-Canceling Pro" data-price="8199">Buy Now</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Header animation
+    gsap.to("header", {
+      opacity: 1,
+      y: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: "header",
+        start: "top 90%",
+      }
+    });
+
+    // Cards animation (staggered)
+    gsap.utils.toArray(".card").forEach((card, i) => {
+      gsap.to(card, {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        delay: i * 0.2,
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+          toggleActions: "play none none none"
+        }
+      });
+    });
+
+    // Buy button action
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('.btn');
+      if(!btn) return;
+      const name = btn.getAttribute('data-name');
+      const price = btn.getAttribute('data-price');
+      alert(`${name} added to cart — ₹${price}`);
+    });
+  </script>
+</body>
+</html>
